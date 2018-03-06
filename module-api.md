@@ -16,6 +16,8 @@ app启动后将会全局初始化一个HttpModel对象作为单例模式存在�
 	private HttpModel httpModel = App.getInstance().getModel(HttpModel.class);
 
 > 事实上，httpModel不只是为了网络请求提供执行环境，你可以使用该model的executor来执行任意的runnable代码
+> 所有的网络请求体不需要再获取此对象，其使用已经封装在BaseRequester中
+> 请求中需要在header中添加token，这一步骤也已经完成，后续开发无需手动添加。
 
 ## 2、使用HttpRequester执行网络请求 ##
 
